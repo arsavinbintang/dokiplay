@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Doki Play Semarang</title>
+  <meta name="description" content="">
+  <link rel="icon" href="images/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <a href="#main" class="skip-link">Lewati ke konten</a>
+
+  <!-- NAVBAR -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#beranda" class="logo" id="brandLogo"></a>
+      <nav id="mainNav" aria-label="Navigasi utama">
+        <a href="#ruangan">Ruangan</a>
+        <a href="#game">Cari game</a>
+        <a href="#menu">Menu</a>
+        <a href="#aturan">Booking</a>
+        <a href="#lokasi">Lokasi</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a href="#" id="navBooking" class="btn btn-brand btn-sm" target="_blank" rel="noopener">Booking</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Buka menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- HERO -->
+    <section id="beranda" class="hero">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="container hero-inner">
+        <p class="eyebrow reveal" id="heroEyebrow"></p>
+        <h1 class="reveal" id="heroTitle"></h1>
+        <p class="lead reveal" id="heroLead"></p>
+        <div class="hero-actions reveal">
+          <a href="#" id="heroPrimary" class="btn btn-brand btn-lg shine" target="_blank" rel="noopener"></a>
+          <a href="#game" class="btn btn-glass btn-lg" id="heroSecondary"></a>
+        </div>
+        <ul class="stats reveal" id="stats"></ul>
+      </div>
+    </section>
+
+    <!-- PROMO -->
+    <section id="promo" class="section section-promo">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Promo & info</p>
+          <h2>Yang sedang berlaku</h2>
+        </div>
+        <div class="promo-grid" id="promoGrid"></div>
+      </div>
+    </section>
+
+    <!-- RUANGAN -->
+    <section id="ruangan" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Ruangan & harga</p>
+          <h2>Pilih ruangan sesuai kebutuhanmu</h2>
+          <p>Harga per paket jam. Klik "Lihat game" untuk melihat daftar game di ruangan itu.</p>
+        </div>
+        <div class="room-grid" id="roomGrid"></div>
+      </div>
+    </section>
+
+    <!-- CARI GAME -->
+    <section id="game" class="section section-alt">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Cari game</p>
+          <h2>Game ini ada di ruangan mana?</h2>
+          <p>Ketik nama game atau pilih kategori. Hasilnya menampilkan ruangan yang punya game itu, lengkap dengan harga.</p>
+        </div>
+
+        <div class="search-box reveal">
+          <div class="search-input">
+            <span class="search-icon" aria-hidden="true">⌕</span>
+            <input type="search" id="gameSearch" placeholder="Contoh: FC 27, GTA VI, Mario Kart" aria-label="Cari game">
+          </div>
+          <div class="search-filters">
+            <select id="roomFilter" aria-label="Filter ruangan">
+              <option value="">Semua ruangan</option>
+            </select>
+            <select id="catFilter" aria-label="Filter kategori">
+              <option value="">Semua kategori</option>
+              <option value="Single Player">Single Player</option>
+              <option value="Multiplayer">Multiplayer</option>
+              <option value="Party Games">Party Games (Switch)</option>
+              <option value="2 Players">2 Players (Switch)</option>
+            </select>
+          </div>
+        </div>
+
+        <p class="result-count" id="gameCount" aria-live="polite"></p>
+        <div class="game-grid" id="gameGrid"></div>
+        <p class="empty-msg" id="gameEmpty" hidden>Game tidak ditemukan. Coba kata kunci lain, atau tanya admin lewat WhatsApp untuk request game.</p>
+        <div class="more-wrap" id="gameMoreWrap" hidden></div>
+
+        <div class="room-games reveal" id="roomGames"></div>
+      </div>
+    </section>
+
+    <!-- MENU -->
+    <section id="menu" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Makanan & minuman</p>
+          <h2>Teman main yang pas</h2>
+          <p id="menuNote"></p>
+        </div>
+        <div class="menu-grid" id="menuGrid"></div>
+
+        <div class="service-box reveal">
+          <div>
+            <h3>Layanan tambahan</h3>
+            <ul class="service-list" id="serviceList"></ul>
+          </div>
+          <p class="muted" id="serviceNote"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ATURAN BOOKING -->
+    <section id="aturan" class="section section-alt">
+      <div class="container aturan-grid">
+        <div class="reveal">
+          <p class="eyebrow">Sebelum booking</p>
+          <h2>Aturan singkat</h2>
+          <p class="muted">Baca dulu supaya tidak ada kendala saat datang.</p>
+        </div>
+        <ol class="aturan-list reveal" id="aturanList"></ol>
+      </div>
+    </section>
+
+    <!-- FASILITAS & ULASAN -->
+    <section id="fasilitas" class="section">
+      <div class="container split">
+        <figure class="photo reveal">
+          <img src="images/interior.webp" alt="Suasana ruangan Doki Play dengan lampu neon biru" loading="lazy">
+        </figure>
+        <div class="reveal">
+          <p class="eyebrow">Fasilitas</p>
+          <h2>Nyaman untuk main lama</h2>
+          <ul class="facility-list">
+            <li>Wi-Fi gratis di seluruh area, sekitar 250 Mbps</li>
+            <li>AC dan air purifier di setiap ruangan</li>
+            <li>Sofa lebar untuk 4–6 orang di ruangan VIP</li>
+            <li>Netflix dan Apple TV di ruangan VIP dan VVIP</li>
+            <li>Soundbar surround 5.1 di VVIP</li>
+            <li>Parkir motor dan mobil gratis</li>
+          </ul>
+
+          <div class="rating-card">
+            <div class="rating-score" id="ratingScore"></div>
+            <div>
+              <p class="rating-stars" aria-hidden="true">★★★★★</p>
+              <p class="muted" id="ratingText"></p>
+            </div>
+          </div>
+          <h3 class="reviews-title">Kata pengunjung</h3>
+          <div class="review-list" id="reviewList"></div>
+          <a href="#" id="reviewLink" class="btn btn-outline" target="_blank" rel="noopener">Lihat semua ulasan di Google</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- LOKASI -->
+    <section id="lokasi" class="section section-alt">
+      <div class="container location-grid">
+        <div class="location-info reveal">
+          <figure class="photo facade-photo">
+            <img src="images/facade.webp" alt="Tampak depan Doki Play" loading="lazy">
+          </figure>
+          <p class="eyebrow">Kunjungi kami</p>
+          <h2>Doki Play Semarang</h2>
+          <address id="locAddress"></address>
+          <p class="muted" id="locHours"></p>
+          <ul class="contact-list" id="contactList"></ul>
+          <div class="hero-actions">
+            <a href="#" id="mapsBtn" class="btn btn-brand" target="_blank" rel="noopener">Buka di Google Maps</a>
+            <a href="#" id="waBtn" class="btn btn-wa" target="_blank" rel="noopener">Chat WhatsApp</a>
+          </div>
+          <div class="socials" id="socials"></div>
+        </div>
+        <div class="map-frame reveal" id="mapFrame"></div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="section">
+      <div class="container faq-wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow">FAQ</p>
+          <h2>Pertanyaan yang sering ditanyakan</h2>
+        </div>
+        <div class="faq-list" id="faqList"></div>
+        <p class="center reveal" id="faqLinkWrap"></p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="footer-brand" id="footerBrand"></p>
+        <p class="footer-note" id="footerNote"></p>
+      </div>
+      <p class="footer-copy" id="footerCopy"></p>
+    </div>
+  </footer>
+
+  <div class="mobile-bar" id="mobileBar"></div>
+
+  <a class="wa-float" id="waFloat" target="_blank" rel="noopener" aria-label="Chat WhatsApp">
+    <span class="wa-ring"></span>
+    <svg viewBox="0 0 24 24" width="28" height="28" fill="#fff" aria-hidden="true"><path d="M20.5 3.5A11.8 11.8 0 0 0 12 0C5.4 0 .1 5.3.1 11.9c0 2.1.5 4.1 1.5 5.9L0 24l6.3-1.6a11.9 11.9 0 0 0 5.7 1.5c6.6 0 11.9-5.3 11.9-11.9 0-3.2-1.2-6.2-3.4-8.5zM12 21.8a9.9 9.9 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.9 9.9 0 0 1 2.1 11.9C2.1 6.4 6.6 1.9 12 1.9a9.9 9.9 0 0 1 9.9 10c0 5.5-4.5 9.9-9.9 9.9zm5.4-7.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1l-.9 1.1c-.2.2-.3.2-.6.1a8.1 8.1 0 0 1-4-3.5c-.3-.5.3-.5.8-1.6.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4s-1 1-1 2.5 1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 2.5 1 3 .8 3.6.7.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3z"/></svg>
+  </a>
+
+  <!-- Detail ruangan -->
+  <div class="modal" id="roomModal" role="dialog" aria-modal="true" aria-label="Detail ruangan">
+    <div class="modal-card" id="roomCard"></div>
+  </div>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Gambar diperbesar">
+    <button class="lb-close" id="lbClose" aria-label="Tutup">&times;</button>
+    <img id="lbImg" src="" alt="">
+  </div>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
